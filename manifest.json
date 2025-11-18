@@ -1,0 +1,22 @@
+
+
+{
+  "name": "Veemo",
+  "short_name": "Veemo",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#00101a",
+  "theme_color": "#60a5fa",
+  "icons": [
+    {
+      "src": "Veemo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "Veemo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

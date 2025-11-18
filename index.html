@@ -1,0 +1,301 @@
+<!--
+Veemo - Single-file landing page (index.html)
+Drop this file at the root of a GitHub Pages repo (index.html) and it will serve automatically.
+
+Customize:
+ - Replace `assets/veemo.png` with your logo (PNG/SVG) in the repo, or change the path.
+ - Replace the form action on the signup form (line ~120) with your FormSubmit or backend endpoint.
+ - Edit pricing, copy, and links as needed.
+
+Deployment (quick):
+1. Create a new GitHub repo named `your-username.github.io` or any repo and enable Pages.
+2. Add this index.html and an `assets/veemo.png` image.
+3. Push to main branch (or gh-pages) and wait a minute.
+
+Enjoy — tweak and I can convert to React/Tailwind on request.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="192x192" href="Veemo.png">
+  <!-- iOS Icon -->
+  <link rel="apple-touch-icon" href="Veemo.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Veemo — AI Video Editing</title>
+  <meta name="description" content="Veemo: Turn raw recordings into polished videos automatically with AI.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --muted:#9aa4b2;
+      --card:#0f1113;
+      --accent-from:#2fb0ff; /* electric blue */
+      --accent-to:#9b4bff;   /* violet */
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;min-height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:#ecf0f3; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:32px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:56px;width:auto;display:block}
+    .brand h1{font-size:20px;margin:0;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);font-weight:600}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:#fff;border:none;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff;padding:8px 14px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:40px;align-items:center;padding:56px 0}
+    .kicker{display:inline-block;background:linear-gradient(90deg,var(--accent-from),var(--accent-to));padding:6px 10px;border-radius:999px;font-weight:700;color:#041024;font-size:13px}
+    .headline{font-size:44px;margin:18px 0 12px;line-height:1.02;font-weight:800;color:#fff}
+    .sub{color:var(--muted);margin-bottom:22px;font-size:18px}
+    .features-row{display:flex;gap:12px;margin-top:18px}
+    .feature-pill{background:var(--glass);padding:10px 12px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    /* Mockup */
+    .mockup{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+    .mockup .screen{width:100%;height:320px;border-radius:12px;background:linear-gradient(90deg,rgba(22,25,28,1),rgba(8,10,12,1));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    /* Cards */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:14px}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Before after */
+    .split{display:flex;gap:12px;margin:20px 0}
+    .split .side{flex:1;border-radius:12px;overflow:hidden;background:#0b0b0c;padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    .video-placeholder{height:220px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    /* Audience */
+    .audience{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0}
+    .aud{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;text-align:center}
+    .aud h4{margin:8px 0 4px}
+
+    /* Pricing */
+    .pricing{display:flex;gap:14px;margin:36px 0}
+    .plan{flex:1;padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .plan h3{margin:0 0 8px}
+    .plan .price{font-size:20px;font-weight:800;margin:6px 0}
+
+    /* CTA */
+    .cta{display:flex;align-items:center;gap:20px;padding:28px;border-radius:14px;background:linear-gradient(90deg, rgba(47,176,255,0.06), rgba(155,75,255,0.04));margin:40px 0}
+    .cta form{display:flex;gap:8px;width:100%}
+    .cta input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+
+    footer{padding:36px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr}
+      .audience{grid-template-columns:repeat(2,1fr)}
+      header{gap:12px}
+      .brand img{height:44px}
+    }
+    @media (max-width:520px){
+      .audience{grid-template-columns:1fr}
+      .kicker{display:none}
+      .headline{font-size:28px}
+      .mockup .screen{height:240px}
+    }
+
+    /* tiny styles for subtle animation */
+    .accent-gradient{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));-webkit-background-clip:text;background-clip:text;color:transparent}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="Veemo.png" alt="Veemo logo" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight:700">Veemo</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">AI video editing, automated</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#how">How</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup" class="btn">Get Early Access</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <span class="kicker">Early Access</span>
+          <h2 class="headline">Create videos. Automatically.<br><span class="accent-gradient">Powered by AI.</span></h2>
+          <p class="sub">Turn raw recordings into polished, animated, edited videos — automatically. Upload your footage, describe the final look, and Veemo does the heavy lifting.</p>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <a href="#signup" class="btn">Join Waitlist</a>
+            <button class="btn secondary" id="watchDemo">Watch Demo</button>
+          </div>
+
+          <div class="features-row">
+            <div class="feature-pill">Auto-editing</div>
+            <div class="feature-pill">Animations</div>
+            <div class="feature-pill">Captions</div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="width:120px;height:10px;background:rgba(255,255,255,0.03);border-radius:6px"></div>
+            <div style="width:38px;height:22px;background:rgba(255,255,255,0.03);border-radius:6px"></div>
+          </div>
+          <div class="screen">
+            <img src="veemodemo.png" height="320" width="444">
+
+          
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h3 style="margin-top:18px">How It Works — 3 steps</h3>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1 — Upload your video</h3>
+            <p class="muted">Automatic transcription, scene detection, silence removal, and structure analysis.</p>
+          </div>
+          <div class="card">
+            <h3>2 — Describe the final output</h3>
+            <p class="muted">Tell Veemo to 'add captions', 'apply cinematic color', 'highlight this moment', or pick a template.</p>
+          </div>
+          <div class="card">
+            <h3>3 — Veemo does everything</h3>
+            <p class="muted">AI cuts, edits, generates animations, composites overlays, and exports a ready-to-share video.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <h3>Magic under the hood</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:220px" class="card"><h4>AI Scene Understanding</h4><div class="muted">Detects actions, emotions, and important moments automatically.</div></div>
+          <div style="flex:1;min-width:220px" class="card"><h4>Auto Animation Engine</h4><div class="muted">Generates motion graphics based on your text prompts or templates.</div></div>
+          <div style="flex:1;min-width:220px" class="card"><h4>Dynamic Timeline Composer</h4><div class="muted">Auto-arranges clips, transitions, and pacing like a human editor.</div></div>
+        </div>
+
+        <div class="split">
+          <div class="side">
+            <h4 style="margin-top:0">Before</h4>
+            <div class="video-placeholder">Raw footage — shaky, long, uncut</div>
+          </div>
+          <div class="side">
+            <h4 style="margin-top:0">After</h4>
+            <div class="video-placeholder">Veemo output — polished, animated, captioned</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3>Who it’s for</h3>
+        <div class="audience">
+          <div class="aud">
+            <div style="font-size:22px">🎥</div>
+            <h4>YouTubers & Creators</h4>
+            <div class="muted">Publish higher-quality videos faster.</div>
+          </div>
+          <div class="aud">
+            <div style="font-size:22px">🏢</div>
+            <h4>Businesses</h4>
+            <div class="muted">Turn meetings & demos into marketing assets.</div>
+          </div>
+          <div class="aud">
+            <div style="font-size:22px">🎓</div>
+            <h4>Educators</h4>
+            <div class="muted">Auto-generate lecture videos and explainers.</div>
+          </div>
+          <div class="aud">
+            <div style="font-size:22px">🎮</div>
+            <h4>Gamers</h4>
+            <div class="muted">Instant highlights with effects and overlays.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h3>Pricing</h3>
+        <div class="pricing">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <div class="muted">Basic edits, watermarked exports, community support</div>
+          </div>
+          <div class="plan">
+            <h3>Creator</h3>
+            <div class="price">$9.99 / month</div>
+            <div class="muted">HD export, templates, faster rendering</div>
+          </div>
+          <div class="plan">
+            <h3>Pro</h3>
+            <div class="price">$29.99 / month</div>
+            <div class="muted">4K export, advanced animations, brand kit</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup">
+        <div class="cta">
+          <div style="flex:1">
+            <h3 style="margin:0 0 6px">The future of editing is one upload away.</h3>
+            <div class="muted">Join the waitlist — we'll email you when early access opens.</div>
+          </div>
+          <!-- Replace the action below with your FormSubmit endpoint or backend URL.  -->
+          <form action="https://formsubmit.co/your@email.com" method="POST" onsubmit="return submitForm(event)">
+            <input type="email" name="email" placeholder="you@awesome.com" required>
+            <input type="hidden" name="_template" value="table">
+            <button class="btn" type="submit">Join Early Access</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;gap:18px;align-items:center">
+        <div style="display:flex;gap:10px;align-items:center">
+          <img src="assets/veemo.png" alt="Veemo" style="height:36px;" onerror="this.style.display='none'">
+          <div style="font-weight:700">Veemo</div>
+        </div>
+        <div class="muted">© 2025 Veemo — All rights reserved</div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <a href="#">About</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple JS for demo modal and tiny UX
+    document.getElementById('watchDemo').addEventListener('click', function(){
+      alert('Demo placeholder — replace with an embedded video or animated GIF file.');
+    });
+
+    function submitForm(e){
+      // small UX touch: show a quick thanks toast
+      // For production, replace form action and remove alert
+      setTimeout(function(){alert('Thanks — we\'ll keep you posted!')}, 200);
+      return true; // allow normal submit
+    }
+  </script>
+</body>
+</html>
